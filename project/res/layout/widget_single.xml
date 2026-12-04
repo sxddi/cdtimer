@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.5：默认 2×3（高2格≈110dp），紧凑重排：顶行(状态·轮次·透明) ｜ 大时间居中(正对复位键) ｜ 三键 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 背景层：FrameLayout（RemoteViews 白名单控件；裸 View 不在白名单会导致小组件加载失败），
+         透明度由代码通过 setAlpha 动态调整，可保留 widget_bg 的圆角与描边 -->
+    <FrameLayout
+        android:id="@+id/wsBg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/widget_bg" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <!-- 顶行：倒计时标题(左) 已完成轮次 透明度按钮(右)；运行/暂停状态由中间大按钮文案表达 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <TextView
+                android:id="@+id/wsStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="就绪"
+                android:textColor="@color/purple_dark"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                android:ellipsize="end" />
+            <TextView
+                android:id="@+id/wsLoops"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dp"
+                android:text=""
+                android:textColor="@color/text_secondary"
+                android:textSize="10sp"
+                android:singleLine="true" />
+            <!-- 透明度调节按钮（全局单值，全组件共用） -->
+            <TextView
+                android:id="@+id/wsOpacity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:background="@drawable/btn_opa_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:text="透明"
+                android:textColor="@color/purple_primary"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- v2.9：顶部弹性空间——2×3 实际格高大于内容，余量放顶行与时间之间，
+             时间和三键整体下移，底部不再留白。
+             注意：android.widget.Space 没有 @RemoteView 注解，不在 RemoteViews
+             白名单内，桌面 inflate 会被过滤直接报“载入窗口小部件时出现异常”，
+             故用白名单内的空 TextView 等价占位（无文字不绘制，weight=1 吸余量） -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- 时间：居中大字号，正对中间复位键（2×3 下保持 34sp） -->
+        <TextView
+            android:id="@+id/wsTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="05:00"
+            android:textColor="@color/text_primary"
+            android:textSize="34sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="26dp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- 三键一行：开始/暂停 | 复位(居中·主色实心) | 结束；居中键方便左右手点按 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/wsToggle"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:text="开始"
+                android:textColor="@color/purple_dark"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:background="@drawable/btn_reset_bg"
+                android:layout_marginRight="4dp"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/wsReset"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1.35"
+                android:text="复  位"
+                android:textColor="@color/white"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:background="@drawable/btn_start_bg"
+                android:layout_marginLeft="2dp"
+                android:layout_marginRight="2dp"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/wsStop"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:text="结束"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:background="@drawable/btn_stop_bg"
+                android:layout_marginLeft="4dp"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

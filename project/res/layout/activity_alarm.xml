@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  v2.14 响铃小卡片（参考系统闹钟的弹层）：不再整屏铺红，改为屏幕中央一张 300dp 小卡，
+  背景仅做 40% 压暗，卡片上只有「复位 / 停止」两个大按钮，一步点到，不跳页、不留残页。
+  多倒计时同时响铃时，底部多一行「另有 N 个 · 全部停止」。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/alarmDim"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#66000000"
+    android:clickable="true"
+    android:focusable="true"
+    android:keepScreenOn="true">
+
+    <LinearLayout
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:background="@drawable/alarm_card_bg"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="16dp">
+
+        <!-- 顶部小标识：一眼确认是「到点」而不是普通提醒 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⏰  时间到"
+            android:textColor="#FFFF8A80"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.06" />
+
+        <!-- 倒计时名称（长名自动两行省略） -->
+        <TextView
+            android:id="@+id/alarmName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="倒计时"
+            android:textColor="@color/white"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:maxLines="2"
+            android:ellipsize="end" />
+
+        <!-- 设定时长：卡片里唯一的大数字，直接对应「复位后重新计时的时长」 -->
+        <TextView
+            android:id="@+id/alarmDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="05:00"
+            android:textColor="@color/white"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:includeFontPadding="false" />
+
+        <TextView
+            android:id="@+id/alarmDurationHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="设定时长"
+            android:textColor="#99FFFFFF"
+            android:textSize="11sp" />
+
+        <!-- 两个大按钮：复位（主，实心红）/ 停止（次，描边），高度 48dp 便于盲按 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnAlarmReset"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="复  位"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:background="@drawable/btn_card_reset_bg"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btnStopAlarm"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:text="停  止"
+                android:textAllCaps="false"
+                android:textColor="#FFF1F1F1"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:background="@drawable/btn_card_stop_bg"
+                android:stateListAnimator="@null" />
+        </LinearLayout>
+
+        <!-- 一句话说明，避免误点（复位＝重来一轮，停止＝收尾） -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="复位＝以相同时长重新计时　停止＝结束本轮"
+            android:textColor="#8AFFFFFF"
+            android:textSize="11sp"
+            android:gravity="center" />
+
+        <!-- 多倒计时同时响铃：一键全部停止 -->
+        <TextView
+            android:id="@+id/alarmMore"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="另有 1 个倒计时在响 · 全部停止"
+            android:textColor="#FFFFCDD2"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:background="@drawable/btn_card_link_bg"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+</FrameLayout>

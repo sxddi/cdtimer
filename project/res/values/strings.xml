@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">倒计时</string>
+    <string name="widget_label">倒计时</string>
+    <string name="widget_single_label">倒计时（单个）</string>
+    <string name="widget_double_label">倒计时（双个）</string>
+    <string name="channel_timer">倒计时进行中</string>
+    <string name="channel_alarm">倒计时响铃</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 秒表顶部按钮 -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4.5" android:strokeLineCap="round"
+        android:pathData="M54,26 L54,38" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M54,24 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <!-- 白色表盘 -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M54,40 A20,20 0 1,1 54,80 A20,20 0 1,1 54,40 Z" />
+    <!-- 紫色指针（分针向上、时针向右） -->
+    <path android:strokeColor="#6750A4" android:strokeWidth="3.2" android:strokeLineCap="round"
+        android:pathData="M54,60 L54,47 M54,60 L63,63" />
+    <path android:fillColor="#6750A4"
+        android:pathData="M54,60 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+</vector>
